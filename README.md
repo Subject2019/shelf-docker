@@ -24,7 +24,7 @@
 
 - 主项目源码：<https://github.com/Subject2019/shelf>
 - 服务端 / WebUI：主项目 `backend/`、`web/`
-- Android 客户端：主项目 `android-pwa/`
+- Android 客户端：主项目 `android/`（原生 Compose，官方客户端；`android-pwa/` 已停止更新）
 - API 文档：[`docs/API.md`](https://github.com/Subject2019/shelf/blob/main/docs/API.md)
 - 问题反馈与功能建议：优先提交到[主项目 Issues](https://github.com/Subject2019/shelf/issues)；纯部署脚本问题也可以提交到本仓库 Issues。
 
@@ -126,12 +126,12 @@ http://<NAS_IP>:<端口>/
   </a>
 </p>
 
-- 包名：`com.shelf.pwa`
-- 最新版本：`1.0.4`，release 签名，约 3.4 MB；修复长章节名导致播放页被撑宽的问题
-- 首次启动填写服务器地址；Android 13+ 需要允许通知权限
-- 状态栏/锁屏媒体卡片支持上一集、快退 15 秒、播放/暂停、快进 15 秒、下一集
-- 当前版本会在系统媒体卡片显示当前单集的播放进度条
-- 之前安装过 debug 签名的设备，需要先卸载旧 App
+- 包名：`com.echoshelf.app`（原生 Compose App，自 1.0.4 起为官方客户端；旧 WebView 壳 `com.shelf.pwa` 停止更新）
+- 最新版本：`1.0.4`（versionCode 104），release 签名，约 14 MB
+- 支持按章节切片下载与离线播放：单章下载、下载全部 / 暂停 / 继续 / 补全剩余 / 删除，Range 断点续传；离线时未下载章节置灰不可播
+- 播放器支持整文件多音轨与章节切片双模式，内置章节、书签、进度回溯、倍速、定时关闭、跳过片头片尾与自动连播
+- 首次启动填写服务器地址；Android 13+ 建议允许通知权限，以显示状态栏/锁屏媒体卡片
+- 之前安装过 debug 签名原生版（`com.echoshelf.app`）的设备需要先卸载旧 App；旧 WebView 壳包名不同，可并存
 - 校验值与安装说明见 [`release/README.md`](./release/README.md)
 
 ## Docker 镜像
@@ -229,7 +229,7 @@ docker run -d --name shelf -p 8080:8080 \
 
 **Android 没有媒体卡片或进度条？**
 
-先确认手机允许通知权限，并确认服务端已经升级到 1.0.3。部分 ROM 会折叠媒体卡片，展开后才能看到进度条。
+先确认手机允许通知权限（Android 13+）。原生 App 通过 Media3 前台服务播放，播放控制与进度由 App 直接上报，不依赖服务端 WebUI；部分 ROM 会折叠媒体卡片，展开后才能看到进度条。
 
 **升级后数据还在吗？**
 
